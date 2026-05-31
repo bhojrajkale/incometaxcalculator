@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Tax Calculator · FY 2025–26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --surface-2: #f5f5f7;
+    --border: rgba(0,0,0,0.08);
+    --text-primary: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --text-tertiary: #aeaeb2;
+    --blue: #0071e3;
+    --blue-hover: #0077ed;
+    --blue-light: #e8f1fb;
+    --green: #28cd41;
+    --green-light: #e8f8ea;
+    --orange: #ff9f0a;
+    --orange-light: #fff5e0;
+    --red: #ff3b30;
+    --red-light: #fff0ef;
+    --new-regime: #0071e3;
+    --old-regime: #5856d6;
+    --old-regime-light: #f0f0ff;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.05);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245,245,247,0.85);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 52px;
+  }
+  .nav-logo {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    color: var(--text-primary);
+  }
+  .nav-badge {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 72px 24px 48px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    color: var(--text-primary);
+    margin-bottom: 18px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, #0071e3 0%, #5856d6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 19px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* MAIN CARD */
+  .main-card {
+    max-width: 760px;
+    margin: 0 auto 48px;
+    padding: 0 24px;
+  }
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  /* INPUT SECTION */
+  .input-section {
+    padding: 40px 40px 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .input-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .ctc-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .ctc-prefix {
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--text-tertiary);
+    margin-right: 8px;
+    line-height: 1;
+  }
+  .ctc-input {
+    font-size: 48px;
+    font-weight: 600;
+    color: var(--text-primary);
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    letter-spacing: -2px;
+    font-family: inherit;
+    caret-color: var(--blue);
+  }
+  .ctc-input::placeholder { color: var(--text-tertiary); }
+  .ctc-display {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+    min-height: 20px;
+    font-weight: 400;
+  }
+  .input-underline {
+    height: 1px;
+    background: var(--border);
+    margin-top: 12px;
+    position: relative;
+    overflow: visible;
+  }
+  .input-underline::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    height: 2px;
+    background: var(--blue);
+    width: 0;
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+    border-radius: 2px;
+  }
+  .ctc-input:focus ~ .input-underline::after,
+  .ctc-input-wrap:focus-within ~ .input-underline::after { width: 100%; }
+
+  /* SLIDERS */
+  .sliders-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 28px;
+  }
+  @media(max-width: 560px) { .sliders-row { grid-template-columns: 1fr; } }
+  .slider-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .slider-group label span { color: var(--text-primary); font-weight: 600; }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--blue);
+    box-shadow: 0 2px 8px rgba(0,113,227,0.3);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+  input[type="range"]::-moz-range-thumb {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--blue);
+    box-shadow: 0 2px 8px rgba(0,113,227,0.3);
+    cursor: pointer;
+  }
+
+  /* RESULTS */
+  .results-section {
+    padding: 32px 40px 40px;
+  }
+  .results-section.hidden { display: none; }
+  .results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .results-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .best-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .best-badge.new { background: var(--blue-light); color: var(--blue); }
+  .best-badge.old { background: var(--old-regime-light); color: var(--old-regime); }
+
+  /* REGIME CARDS */
+  .regime-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  @media(max-width: 560px) { .regime-grid { grid-template-columns: 1fr; } }
+  .regime-card {
+    border-radius: var(--radius-sm);
+    padding: 24px;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .regime-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .regime-card.new-regime {
+    background: linear-gradient(135deg, #0071e3 0%, #3a8ef5 100%);
+    color: white;
+  }
+  .regime-card.old-regime {
+    background: linear-gradient(135deg, #5856d6 0%, #7b79e5 100%);
+    color: white;
+  }
+  .regime-card.winner::after {
+    content: '✦ Best for you';
+    position: absolute;
+    top: -10px; right: 16px;
+    background: var(--green);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .regime-name {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.75;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+  .regime-tax {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    margin-bottom: 4px;
+  }
+  .regime-cess {
+    font-size: 13px;
+    opacity: 0.75;
+    margin-bottom: 16px;
+  }
+  .regime-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+  .regime-meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  .regime-meta-row strong { font-weight: 600; }
+
+  /* SLAB TABLE */
+  .slab-section {
+    margin-top: 0;
+  }
+  .slab-tabs {
+    display: flex;
+    gap: 0;
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 3px;
+    margin-bottom: 20px;
+    width: fit-content;
+  }
+  .slab-tab {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .slab-tab.active {
+    background: white;
+    color: var(--text-primary);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    font-weight: 600;
+  }
+  .slab-table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0 12px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  thead th:last-child { text-align: right; }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface-2); }
+  tbody tr.active-slab { background: var(--blue-light); }
+  tbody tr.active-slab td { color: var(--blue); font-weight: 600; }
+  td {
+    padding: 11px 12px;
+    color: var(--text-primary);
+  }
+  td:last-child { text-align: right; }
+  .rate-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .rate-0 { background: var(--green-light); color: var(--green); }
+  .rate-5 { background: var(--blue-light); color: var(--blue); }
+  .rate-10 { background: #e3f4ff; color: #007aad; }
+  .rate-15 { background: #fff0d6; color: #9a6400; }
+  .rate-20 { background: var(--orange-light); color: var(--orange); }
+  .rate-25 { background: #ffe8e0; color: #c44a00; }
+  .rate-30 { background: var(--red-light); color: var(--red); }
+
+  /* SUMMARY STRIP */
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .summary-cell {
+    background: var(--surface-2);
+    padding: 18px 20px;
+    text-align: center;
+  }
+  .summary-cell-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .summary-cell-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    padding: 40px;
+    text-align: center;
+    color: var(--text-tertiary);
+    font-size: 15px;
+  }
+  .empty-icon { font-size: 32px; margin-bottom: 12px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 24px 48px;
+    color: var(--text-tertiary);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  footer strong { color: var(--text-secondary); }
+
+  /* ANIMATE IN */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-in { animation: fadeUp 0.4s cubic-bezier(0.4,0,0.2,1) both; }
+  .delay-1 { animation-delay: 0.05s; }
+  .delay-2 { animation-delay: 0.1s; }
+  .delay-3 { animation-delay: 0.15s; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">TaxCalc <span class="nav-badge">India · FY 2025–26</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Overview</a></li>
+    <li><a href="#">New Regime</a></li>
+    <li><a href="#">Old Regime</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">Financial Year 2025 – 26</div>
+  <h1>Your tax,<br><em>simplified.</em></h1>
+  <p class="hero-sub">Enter your CTC. Instantly compare both tax regimes and see exactly what you owe.</p>
+</div>
+
+<div class="main-card">
+  <div class="card">
+
+    <!-- INPUT -->
+    <div class="input-section">
+      <div class="input-label">Annual CTC</div>
+      <div class="ctc-input-wrap">
+        <span class="ctc-prefix">₹</span>
+        <input class="ctc-input" type="number" id="ctcInput" placeholder="0" min="0" max="100000000" step="1000" aria-label="Enter your CTC in rupees">
+      </div>
+      <div class="input-underline" id="underline"></div>
+      <div class="ctc-display" id="ctcDisplay"></div>
+
+      <div class="sliders-row">
+        <div class="slider-group">
+          <label for="hra80c">80C Investments <span id="val80c">₹1,50,000</span></label>
+          <input type="range" id="hra80c" min="0" max="150000" step="5000" value="150000">
+        </div>
+        <div class="slider-group">
+          <label for="hraSlider">HRA Exemption <span id="valHra">₹0</span></label>
+          <input type="range" id="hraSlider" min="0" max="600000" step="5000" value="0">
+        </div>
+        <div class="slider-group">
+          <label for="npsSlider">NPS (80CCD 1B) <span id="valNps">₹0</span></label>
+          <input type="range" id="npsSlider" min="0" max="50000" step="5000" value="0">
+        </div>
+        <div class="slider-group">
+          <label for="medicSlider">Medical Ins. (80D) <span id="valMedic">₹0</span></label>
+          <input type="range" id="medicSlider" min="0" max="50000" step="5000" value="0">
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results-section hidden" id="resultsSection">
+
+      <div class="results-header">
+        <div class="results-title">Tax Breakdown</div>
+        <div class="best-badge" id="bestBadge"></div>
+      </div>
+
+      <!-- REGIME CARDS -->
+      <div class="regime-grid animate-in">
+        <div class="regime-card new-regime" id="newCard">
+          <div class="regime-name">New Regime</div>
+          <div class="regime-tax" id="newTax">₹0</div>
+          <div class="regime-cess" id="newCessLine"></div>
+          <div class="regime-meta">
+            <div class="regime-meta-row"><span>Taxable Income</span><strong id="newTaxable"></strong></div>
+            <div class="regime-meta-row"><span>Effective Rate</span><strong id="newRate"></strong></div>
+            <div class="regime-meta-row"><span>In-hand / month</span><strong id="newInhand"></strong></div>
+          </div>
+        </div>
+        <div class="regime-card old-regime" id="oldCard">
+          <div class="regime-name">Old Regime</div>
+          <div class="regime-tax" id="oldTax">₹0</div>
+          <div class="regime-cess" id="oldCessLine"></div>
+          <div class="regime-meta">
+            <div class="regime-meta-row"><span>Taxable Income</span><strong id="oldTaxable"></strong></div>
+            <div class="regime-meta-row"><span>Effective Rate</span><strong id="oldRate"></strong></div>
+            <div class="regime-meta-row"><span>In-hand / month</span><strong id="oldInhand"></strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUMMARY STRIP -->
+      <div class="summary-strip animate-in delay-1" id="summaryStrip">
+        <div class="summary-cell">
+          <div class="summary-cell-label">You Save</div>
+          <div class="summary-cell-value" id="savingVal">₹0</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-cell-label">Best Regime</div>
+          <div class="summary-cell-value" id="bestRegimeVal">—</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-cell-label">Surcharge</div>
+          <div class="summary-cell-value" id="surchargeVal">Nil</div>
+        </div>
+      </div>
+
+      <!-- SLAB TABLE -->
+      <div class="slab-section animate-in delay-2">
+        <div class="slab-tabs">
+          <button class="slab-tab active" onclick="switchTab('new',this)">New Regime Slabs</button>
+          <button class="slab-tab" onclick="switchTab('old',this)">Old Regime Slabs</button>
+        </div>
+        <div class="slab-table-wrap">
+          <table id="slabTable">
+            <thead>
+              <tr>
+                <th>Income Slab</th>
+                <th>Rate</th>
+                <th>Tax on Slab</th>
+              </tr>
+            </thead>
+            <tbody id="slabBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">₹</div>
+      Enter your annual CTC above to see your tax breakdown.
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <strong>Disclaimer:</strong> This calculator is for indicative purposes only based on AY 2026–27 slabs.<br>
+  Standard Deduction of ₹75,000 (New) / ₹50,000 (Old) is automatically applied.<br>
+  Consult a Chartered Accountant for precise tax planning.
+</footer>
+
+<script>
+// ──────────────────────────────────────────
+// TAX SLABS FY 2025-26 (AY 2026-27)
+// ──────────────────────────────────────────
+
+// NEW REGIME slabs (after Budget 2025 revisions)
+const NEW_SLABS = [
+  { from: 0,        to: 400000,   rate: 0   },
+  { from: 400000,   to: 800000,   rate: 5   },
+  { from: 800000,   to: 1200000,  rate: 10  },
+  { from: 1200000,  to: 1600000,  rate: 15  },
+  { from: 1600000,  to: 2000000,  rate: 20  },
+  { from: 2000000,  to: 2400000,  rate: 25  },
+  { from: 2400000,  to: Infinity, rate: 30  },
+];
+
+// OLD REGIME slabs
+const OLD_SLABS = [
+  { from: 0,        to: 250000,   rate: 0   },
+  { from: 250000,   to: 500000,   rate: 5   },
+  { from: 500000,   to: 1000000,  rate: 20  },
+  { from: 1000000,  to: Infinity, rate: 30  },
+];
+
+const STANDARD_DEDUCTION_NEW = 75000;
+const STANDARD_DEDUCTION_OLD = 50000;
+
+// Surcharge
+function getSurcharge(taxableIncome, tax) {
+  if (taxableIncome <= 5000000)   return 0;
+  if (taxableIncome <= 10000000)  return tax * 0.10;
+  if (taxableIncome <= 20000000)  return tax * 0.15;
+  if (taxableIncome <= 50000000)  return tax * 0.25;
+  return tax * 0.37; // capped for new regime at 25% but simplified here
+}
+
+function calcSlabTax(income, slabs) {
+  let tax = 0;
+  const rows = [];
+  for (const s of slabs) {
+    if (income <= s.from) { rows.push({...s, taxable:0, slabTax:0}); continue; }
+    const taxable = Math.min(income, s.to === Infinity ? income : s.to) - s.from;
+    const slabTax = taxable * s.rate / 100;
+    tax += slabTax;
+    rows.push({...s, taxable, slabTax});
+  }
+  return { tax, rows };
+}
+
+function rebate87A(taxableIncome, tax, regime) {
+  // New regime: rebate if taxable income <= 12,00,000 (from Budget 2025)
+  if (regime === 'new' && taxableIncome <= 1200000) return tax;
+  // Old regime: rebate if taxable income <= 5,00,000
+  if (regime === 'old' && taxableIncome <= 500000) return tax;
+  return 0;
+}
+
+function calcFullTax(grossIncome, deductions, regime) {
+  const sd = regime === 'new' ? STANDARD_DEDUCTION_NEW : STANDARD_DEDUCTION_OLD;
+  const taxableIncome = Math.max(0, grossIncome - sd - deductions);
+
+  const slabs = regime === 'new' ? NEW_SLABS : OLD_SLABS;
+  const { tax: baseTax, rows } = calcSlabTax(taxableIncome, slabs);
+
+  const rebate = rebate87A(taxableIncome, baseTax, regime);
+  const taxAfterRebate = Math.max(0, baseTax - rebate);
+
+  const surcharge = getSurcharge(taxableIncome, taxAfterRebate);
+  const cess = (taxAfterRebate + surcharge) * 0.04;
+  const totalTax = taxAfterRebate + surcharge + cess;
+
+  return { taxableIncome, baseTax, rebate, surcharge, cess, totalTax, rows };
+}
+
+// ──────────────────────────────────────────
+// FORMATTING
+// ──────────────────────────────────────────
+function fmt(n) {
+  if (n >= 10000000) return '₹' + (n/10000000).toFixed(2) + ' Cr';
+  if (n >= 100000)   return '₹' + (n/100000).toFixed(2) + ' L';
+  return '₹' + Math.round(n).toLocaleString('en-IN');
+}
+function fmtLong(n) {
+  return '₹' + Math.round(n).toLocaleString('en-IN');
+}
+function fmtWords(n) {
+  if (n >= 10000000) return (n/10000000).toFixed(2) + ' Crore';
+  if (n >= 100000)   return (n/100000).toFixed(2) + ' Lakh';
+  if (n >= 1000)     return (n/1000).toFixed(1) + ' Thousand';
+  return n.toString();
+}
+
+// ──────────────────────────────────────────
+// STATE
+// ──────────────────────────────────────────
+let currentTab = 'new';
+let lastNew = null, lastOld = null, lastCTC = 0;
+
+// ──────────────────────────────────────────
+// RENDER
+// ──────────────────────────────────────────
+function renderSlab(rows, slabs, taxableIncome, tab) {
+  const body = document.getElementById('slabBody');
+  body.innerHTML = '';
+  rows.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    const isActive = taxableIncome > r.from && (r.to === Infinity || taxableIncome > r.to - 1) && r.taxable > 0;
+    if (isActive) tr.classList.add('active-slab');
+    const toLabel = r.to === Infinity ? 'Above' : fmtLong(r.to);
+    const fromLabel = fmtLong(r.from);
+    const slabLabel = r.from === 0
+      ? `Up to ${toLabel}`
+      : (r.to === Infinity ? `${fromLabel}+` : `${fromLabel} – ${toLabel}`);
+
+    tr.innerHTML = `
+      <td>${slabLabel}</td>
+      <td><span class="rate-pill rate-${r.rate}">${r.rate}%</span></td>
+      <td>${r.slabTax > 0 ? fmtLong(r.slabTax) : '—'}</td>
+    `;
+    body.appendChild(tr);
+  });
+}
+
+function update() {
+  const ctc = parseFloat(document.getElementById('ctcInput').value) || 0;
+  lastCTC = ctc;
+  const deductOld = parseInt(document.getElementById('hra80c').value) +
+                    parseInt(document.getElementById('hraSlider').value) +
+                    parseInt(document.getElementById('npsSlider').value) +
+                    parseInt(document.getElementById('medicSlider').value);
+
+  document.getElementById('ctcDisplay').textContent =
+    ctc > 0 ? `₹ ${fmtWords(ctc)} per annum` : '';
+
+  const resultsEl = document.getElementById('resultsSection');
+  const emptyEl   = document.getElementById('emptyState');
+
+  if (ctc <= 0) {
+    resultsEl.classList.add('hidden');
+    emptyEl.style.display = '';
+    return;
+  }
+  resultsEl.classList.remove('hidden');
+  emptyEl.style.display = 'none';
+
+  // New regime: no deductions allowed
+  const nr = calcFullTax(ctc, 0, 'new');
+  const or = calcFullTax(ctc, deductOld, 'old');
+  lastNew = nr; lastOld = or;
+
+  // Fill regime cards
+  document.getElementById('newTax').textContent    = fmt(nr.totalTax);
+  document.getElementById('newCessLine').textContent = `Incl. ₹${Math.round(nr.cess).toLocaleString('en-IN')} cess${nr.rebate > 0 ? ' · 87A rebate applied' : ''}`;
+  document.getElementById('newTaxable').textContent = fmt(nr.taxableIncome);
+  document.getElementById('newRate').textContent    = ctc > 0 ? (nr.totalTax/ctc*100).toFixed(2)+'%' : '0%';
+  document.getElementById('newInhand').textContent  = fmt((ctc - nr.totalTax)/12);
+
+  document.getElementById('oldTax').textContent    = fmt(or.totalTax);
+  document.getElementById('oldCessLine').textContent = `Incl. ₹${Math.round(or.cess).toLocaleString('en-IN')} cess${or.rebate > 0 ? ' · 87A rebate applied' : ''}`;
+  document.getElementById('oldTaxable').textContent = fmt(or.taxableIncome);
+  document.getElementById('oldRate').textContent    = ctc > 0 ? (or.totalTax/ctc*100).toFixed(2)+'%' : '0%';
+  document.getElementById('oldInhand').textContent  = fmt((ctc - or.totalTax)/12);
+
+  // Winner
+  const newWins = nr.totalTax <= or.totalTax;
+  document.getElementById('newCard').classList.toggle('winner', newWins);
+  document.getElementById('oldCard').classList.toggle('winner', !newWins);
+
+  const saving = Math.abs(nr.totalTax - or.totalTax);
+  document.getElementById('savingVal').textContent   = fmt(saving);
+  document.getElementById('bestRegimeVal').textContent = newWins ? 'New' : 'Old';
+  const badge = document.getElementById('bestBadge');
+  badge.textContent = newWins ? '✦ New Regime wins' : '✦ Old Regime wins';
+  badge.className   = 'best-badge ' + (newWins ? 'new' : 'old');
+
+  const maxSurcharge = Math.max(nr.surcharge, or.surcharge);
+  document.getElementById('surchargeVal').textContent = maxSurcharge > 0 ? fmt(maxSurcharge) : 'Nil';
+
+  // Slab table
+  renderSlabForTab(currentTab);
+}
+
+function renderSlabForTab(tab) {
+  if (!lastNew || !lastOld) return;
+  if (tab === 'new') {
+    renderSlab(lastNew.rows, NEW_SLABS, lastNew.taxableIncome, tab);
+  } else {
+    renderSlab(lastOld.rows, OLD_SLABS, lastOld.taxableIncome, tab);
+  }
+}
+
+function switchTab(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll('.slab-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSlabForTab(tab);
+}
+
+// ──────────────────────────────────────────
+// EVENTS
+// ──────────────────────────────────────────
+document.getElementById('ctcInput').addEventListener('input', update);
+
+['hra80c','hraSlider','npsSlider','medicSlider'].forEach(id => {
+  const el = document.getElementById(id);
+  const labels = { hra80c:'val80c', hraSlider:'valHra', npsSlider:'valNps', medicSlider:'valMedic' };
+  el.addEventListener('input', () => {
+    document.getElementById(labels[id]).textContent = fmt(parseInt(el.value));
+    update();
+  });
+});
+
+// Init display values
+document.getElementById('val80c').textContent  = fmt(150000);
+document.getElementById('valHra').textContent  = fmt(0);
+document.getElementById('valNps').textContent  = fmt(0);
+document.getElementById('valMedic').textContent = fmt(0);
+</script>
+</body>
+</html>
