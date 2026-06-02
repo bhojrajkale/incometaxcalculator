@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI Roadmap">
+<title>Agentic AI Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080810;--surf:#0E0E1C;--bdr:#1A1A2E;--txt:#E0E0F0;--mut:#4A4A6A;--dim:#2A2A42;--pc:#00C896;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;}
+
+/* HEADER */
+.hdr{background:linear-gradient(180deg,#0C0C1E,var(--bg));padding:52px 20px 20px;border-bottom:1px solid var(--bdr);position:relative;overflow:hidden;}
+.hglow{position:absolute;inset:0;pointer-events:none;transition:background .5s;}
+.hlbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--mut);text-transform:uppercase;margin-bottom:8px;}
+.htit{font-family:'DM Serif Display',serif;font-size:clamp(18px,5vw,28px);line-height:1.2;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px;}
+.hsub{font-size:12px;color:var(--mut);margin-bottom:16px;}
+.oprow{display:flex;align-items:center;gap:10px;}
+.opbar{flex:1;height:5px;background:var(--bdr);border-radius:3px;overflow:hidden;}
+.opfill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--pc),#8B5CF6);transition:width .5s;}
+.oppct{font-family:'DM Mono',monospace;font-size:12px;color:var(--pc);min-width:36px;text-align:right;}
+
+/* MAIN */
+.main{padding:20px 16px 40px;max-width:600px;margin:0 auto;}
+
+/* SAVE PANEL */
+.savepanel{background:color-mix(in srgb,#F7A24F 10%,var(--surf));border:1px solid color-mix(in srgb,#F7A24F 30%,var(--bdr));border-radius:12px;padding:14px;margin-bottom:16px;}
+.sp-title{font-size:13px;font-weight:600;color:#F7A24F;margin-bottom:4px;}
+.sp-desc{font-size:11px;color:#C09060;line-height:1.6;margin-bottom:12px;}
+.sp-tabs{display:flex;gap:6px;margin-bottom:12px;}
+.sp-tab{flex:1;padding:8px;border-radius:8px;border:1px solid #F7A24F44;background:transparent;color:#C09060;font-size:12px;cursor:pointer;text-align:center;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.sp-tab.on{background:color-mix(in srgb,#F7A24F 20%,transparent);border-color:#F7A24F;color:#F7A24F;font-weight:600;}
+.codebox{width:100%;padding:10px;background:#05050F;border:1px solid var(--bdr);border-radius:8px;color:#00C896;font-family:'DM Mono',monospace;font-size:11px;resize:none;height:64px;line-height:1.5;-webkit-user-select:all;user-select:all;}
+.code-hint{font-size:11px;color:var(--mut);margin-top:6px;line-height:1.5;}
+.copy-btn{width:100%;margin-top:10px;padding:12px;border-radius:9px;border:none;background:#F7A24F;color:#000;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.copy-btn:active{opacity:.8;}
+#restoreview{display:none;}
+.paste-area{width:100%;padding:12px;background:#05050F;border:2px dashed color-mix(in srgb,#4F8EF7 50%,var(--bdr));border-radius:8px;color:#4F8EF7;font-family:'DM Mono',monospace;font-size:11px;resize:none;height:80px;line-height:1.5;-webkit-user-select:text;user-select:text;}
+.paste-area::placeholder{color:#2A2A5A;font-family:'DM Sans',sans-serif;font-size:12px;line-height:1.6;}
+.paste-hint{font-size:11px;color:var(--mut);margin-top:6px;line-height:1.6;}
+.paste-hint strong{color:#4F8EF7;}
+.paste-btns{display:flex;gap:8px;margin-top:10px;}
+.pbtn2{flex:1;padding:12px;border-radius:9px;border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.pbtn2.pri{background:#4F8EF7;color:#000;}
+.pbtn2.sec{background:color-mix(in srgb,#4F8EF7 15%,var(--surf));border:1px solid #4F8EF744;color:#4F8EF7;}
+.pbtn2:active{opacity:.8;}
+
+/* BANNERS */
+.ibanner{background:color-mix(in srgb,#4F8EF7 12%,var(--surf));border:1px solid color-mix(in srgb,#4F8EF7 30%,var(--bdr));border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:12px;color:#88A8E8;line-height:1.5;display:none;}
+.ibanner.show{display:block;}
+.sbanner{background:color-mix(in srgb,#00C896 12%,var(--surf));border:1px solid color-mix(in srgb,#00C896 30%,var(--bdr));border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:#80D8B8;display:none;}
+.nbanner{background:color-mix(in srgb,#F7A24F 10%,var(--surf));border:1px solid color-mix(in srgb,#F7A24F 30%,var(--bdr));border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:11px;color:#C09060;line-height:1.6;display:none;}
+
+/* PHASE TABS */
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px;}
+.ptab{background:var(--surf);border:1px solid var(--bdr);border-radius:10px;padding:10px 4px;text-align:center;cursor:pointer;transition:all .2s;}
+.ptab.on{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 15%,var(--surf));}
+.pico{font-size:18px;margin-bottom:3px;}
+.pnm{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);line-height:1.3;}
+.ptab.on .pnm{color:var(--tc);}
+.pdur{font-size:9px;color:var(--dim);margin-top:2px;}
+.pmb{margin-top:7px;height:3px;background:var(--bdr);border-radius:2px;overflow:hidden;}
+.pmf{height:100%;border-radius:2px;transition:width .4s;}
+.pmp{font-size:9px;margin-top:2px;font-family:'DM Mono',monospace;}
+
+/* PHASE HEADER */
+.phdr{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px;border-left:3px solid var(--pc);}
+.phico{font-size:28px;}
+.phtit{font-size:16px;font-weight:600;color:var(--pc);}
+.phsub{font-size:12px;color:var(--mut);margin-top:1px;}
+
+/* WEEK TABS */
+.wtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.wtab{padding:7px 12px;border-radius:8px;border:1px solid var(--bdr);background:var(--surf);color:var(--mut);cursor:pointer;font-size:12px;font-family:'DM Mono',monospace;transition:all .2s;}
+.wtab.on{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 15%,var(--surf));color:var(--pc);}
+.wpc{font-size:9px;opacity:.8;margin-left:4px;}
+
+/* WEEK CARD */
+.wcard{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;}
+.wchdr{padding:14px 16px;border-bottom:1px solid var(--bdr);}
+.wlbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--mut);text-transform:uppercase;margin-bottom:4px;}
+.wtit{font-size:16px;font-weight:600;}
+.wpb{margin-top:10px;height:4px;background:var(--bdr);border-radius:2px;overflow:hidden;}
+.wpf{height:100%;border-radius:2px;transition:width .4s;background:var(--pc);}
+
+/* DAY ITEMS */
+.ditem{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;cursor:pointer;border-bottom:1px solid #0F0F1E;transition:background .15s;-webkit-user-select:none;user-select:none;}
+.ditem:last-child{border-bottom:none;}
+.ditem:active{background:color-mix(in srgb,var(--pc) 5%,transparent);}
+.ditem.done{background:color-mix(in srgb,var(--pc) 6%,transparent);}
+.dchk{width:22px;height:22px;border-radius:6px;flex-shrink:0;margin-top:2px;border:2px solid var(--dim);display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:13px;font-weight:900;color:#000;}
+.ditem.done .dchk{background:var(--pc);border-color:var(--pc);}
+.dcont{flex:1;min-width:0;}
+.dlbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;color:var(--mut);}
+.ditem.done .dlbl{color:var(--pc);}
+.dtask{font-size:13px;color:var(--txt);line-height:1.5;}
+.ditem.done .dtask{color:var(--mut);text-decoration:line-through;}
+.dlinks{display:flex;flex-direction:column;gap:4px;margin-top:7px;}
+.dres{display:inline-flex;align-items:center;gap:4px;font-size:11px;text-decoration:none;border-radius:6px;padding:4px 9px;border:1px solid;font-weight:500;width:fit-content;}
+.ditem.done .dres{opacity:.3;}
+
+/* NAV */
+.navrow{display:flex;gap:10px;margin-top:14px;}
+.nbtn{flex:1;padding:11px;border-radius:9px;border:1px solid var(--bdr);background:var(--surf);color:var(--mut);cursor:pointer;font-size:13px;transition:all .2s;}
+.nbtn.nx{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 15%,var(--surf));color:var(--pc);}
+.nbtn:disabled{opacity:.25;cursor:default;}
+
+.tip{margin-top:18px;padding:13px 16px;background:var(--surf);border:1px solid var(--bdr);border-radius:10px;font-size:12px;color:var(--mut);line-height:1.7;}
+.tip strong{color:#999;}
+
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#1A2A1A;border:1px solid #00C89644;color:#00C896;padding:10px 20px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999;white-space:nowrap;}
+.toast.show{opacity:1;}
+</style>
+
+<style id="apple-product-redesign">
+:root{
+--bg:#000;--text:#f5f5f7;--muted:#a1a1aa;--line:rgba(255,255,255,.08);--accent:#2997ff;
+}
+html,body{background:#000!important;color:var(--text)!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif!important;}
+body::before{
+content:"";position:fixed;inset:0;pointer-events:none;
+background:
+radial-gradient(circle at 50% 0%,rgba(41,151,255,.25),transparent 35%),
+radial-gradient(circle at 80% 20%,rgba(120,119,198,.18),transparent 30%);
+}
+.hdr{
+min-height:72vh!important;display:flex!important;flex-direction:column!important;
+justify-content:center!important;align-items:center!important;text-align:center!important;
+background:transparent!important;border:none!important;padding:80px 24px!important;
+}
+.htit{
+font-size:clamp(64px,9vw,120px)!important;line-height:.92!important;
+letter-spacing:-.07em!important;font-weight:700!important;color:#fff!important;
+}
+.hsub{font-size:24px!important;max-width:900px!important;color:var(--muted)!important;}
+.main{max-width:1400px!important;margin:auto!important;padding:24px!important;}
+.ptabs{
+display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;
+gap:24px!important;margin:30px 0 50px!important;
+}
+.ptab{
+background:rgba(255,255,255,.04)!important;border:1px solid var(--line)!important;
+backdrop-filter:blur(24px)!important;border-radius:30px!important;padding:28px!important;
+transition:.3s ease!important;
+}
+.ptab:hover{transform:translateY(-8px)!important}
+.ptab.on{
+box-shadow:0 0 0 1px var(--accent) inset,0 20px 60px rgba(41,151,255,.15)!important;
+}
+.phdr,.whdr{
+font-size:40px!important;font-weight:700!important;letter-spacing:-.04em!important;
+}
+.wcard,.savepanel{
+background:rgba(255,255,255,.04)!important;border:1px solid var(--line)!important;
+border-radius:32px!important;padding:36px!important;backdrop-filter:blur(30px)!important;
+}
+.ditem{
+background:rgba(255,255,255,.03)!important;border:1px solid var(--line)!important;
+border-radius:22px!important;padding:18px 22px!important;margin:12px 0!important;
+}
+button,.btn{
+border-radius:999px!important;padding:12px 22px!important;
+}
+.opbar{height:12px!important;border-radius:999px!important;}
+.opfill{background:linear-gradient(90deg,#0a84ff,#5e5ce6)!important;}
+</style>
+
+</head>
+<body>
+<section style="padding:120px 20px 80px;text-align:center">
+<div style="max-width:1000px;margin:auto">
+<div style="color:#86868b;letter-spacing:4px;font-size:12px">AGENTIC AI ROADMAP</div>
+<h1 style="font-size:clamp(72px,10vw,140px);line-height:.9;letter-spacing:-.08em;margin:18px 0">
+Become an<br>AI Agent Engineer.
+</h1>
+<p style="font-size:28px;color:#a1a1aa;max-width:850px;margin:auto">
+16 weeks. One roadmap. Built for experienced software engineers moving into Agentic AI, LangGraph, CrewAI, MCP and enterprise agents.
+</p>
+</div>
+</section>
+
+<div class="hdr">
+  <div class="hglow" id="hglow"></div>
+  <div style="position:relative">
+    <div class="hlbl">.NET Pro → Agentic AI Engineer</div>
+    <div class="htit" id="htit">16-Week Agentic AI Roadmap</div>
+    <div class="hsub">Tailored for 18 yrs .NET · 1–2 hrs/day · All links verified May 2026</div>
+    <div class="oprow">
+      <div class="opbar"><div class="opfill" id="opfill" style="width:0%"></div></div>
+      <div class="oppct" id="oppct">0%</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="ibanner" id="ibanner">
+    📱 <strong style="color:#4F8EF7">iPhone tip:</strong> Tap Share → <strong>Add to Home Screen</strong> for app-like access. Progress saves automatically in Safari.
+  </div>
+
+  <div class="savepanel">
+    <div class="sp-title">💾 Save &amp; Restore Progress</div>
+    <div class="sp-desc">Ticks auto-save in Safari. Use a Save Code to move progress between devices.</div>
+    <div class="sp-tabs">
+      <div class="sp-tab on" id="tab-save" onclick="switchTab('save')">📋 Save</div>
+      <div class="sp-tab" id="tab-restore" onclick="switchTab('restore')">🔁 Restore</div>
+    </div>
+    <div id="saveview">
+      <textarea class="codebox" id="codebox" readonly></textarea>
+      <div class="code-hint">👆 Tap &amp; hold the code to select all &amp; copy — or use the button below.</div>
+      <button class="copy-btn" onclick="doCopy()">📋 Copy Save Code</button>
+    </div>
+    <div id="restoreview">
+      <textarea class="paste-area" id="pastebox" placeholder="Tap here, then tap-and-hold to paste your save code…"></textarea>
+      <div class="paste-hint">
+        <strong>iPhone:</strong> Tap box → tap &amp; hold → Paste &nbsp;|&nbsp; <strong>Mac:</strong> Click box → ⌘V
+      </div>
+      <div class="paste-btns">
+        <button class="pbtn2 sec" onclick="tryClipboard()">📋 Paste from Clipboard</button>
+        <button class="pbtn2 pri" onclick="doRestore()">✅ Restore</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sbanner" id="sbanner">✅ <strong style="color:#00C896">Progress restored!</strong> All your ticked days are back.</div>
+
+  <div class="ptabs" id="ptabs"></div>
+  <div class="phdr" id="phdr"><div class="phico" id="phico"></div><div><div class="phtit" id="phtit"></div><div class="phsub" id="phsub"></div></div></div>
+  <div class="nbanner" id="nbanner"></div>
+  <div class="wtabs" id="wtabs"></div>
+  <div class="wcard">
+    <div class="wchdr" id="wchdr">
+      <div class="wlbl" id="wlbl"></div>
+      <div class="wtit" id="wtit"></div>
+      <div class="wpb"><div class="wpf" id="wpf" style="width:0%"></div></div>
+    </div>
+    <div id="dlist"></div>
+  </div>
+  <div class="navrow">
+    <button class="nbtn" id="pbtn" onclick="nav(-1)">← Previous</button>
+    <button class="nbtn nx" id="fwbtn" onclick="nav(1)">Next →</button>
+  </div>
+  <div class="tip">💡 <strong>Tap a day row</strong> to tick it · <strong>Tap 🔗 link</strong> to open resource · <strong>Copy Save Code</strong> after each session</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const D=[
+ {id:1,title:"Python Fast-Track",sub:"For .NET Veterans",dur:"Weeks 1–3",color:"#00C896",icon:"🐍",weeks:[
+  {week:1,title:"Python Syntax for C# Developers",days:[
+   {day:"Mon",task:"Setup VS Code, Python, pip & venv — equivalent to NuGet + solution workflow",links:[{r:"Python in VS Code",u:"https://code.visualstudio.com/docs/python/python-tutorial"}]},
+   {day:"Tue",task:"Syntax crash course: types, indentation, f-strings vs string interpolation",links:[{r:"Python for C# Devs (YouTube)",u:"https://www.youtube.com/results?search_query=python+tutorial+for+csharp+developers"}]},
+   {day:"Wed",task:"Functions, lambdas, list comprehensions — the Python equivalent of LINQ",links:[{r:"Python Comprehensions Docs",u:"https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions"}]},
+   {day:"Thu",task:"Classes & modules — map to C# classes and namespaces",links:[{r:"Python Classes Docs",u:"https://docs.python.org/3/tutorial/classes.html"}]},
+   {day:"Fri",task:"Error handling: try/except vs try/catch with practice exercises",links:[{r:"Python Exceptions Docs",u:"https://docs.python.org/3/tutorial/errors.html"}]},
+   {day:"Sat",task:"Build: A simple CLI tool — file renamer or JSON parser",links:[{r:"argparse (Python CLI)",u:"https://docs.python.org/3/library/argparse.html"}]},
+   {day:"Sun",task:"Review everything + push your first repo to GitHub",links:[{r:"GitHub Quickstart",u:"https://docs.github.com/en/get-started/quickstart"}]},
+  ]},
+  {week:2,title:"APIs, Async & HTTP in Python",days:[
+   {day:"Mon",task:"HTTP with the requests library — compare to HttpClient in C#",links:[{r:"Requests Library Docs",u:"https://requests.readthedocs.io/en/latest/user/quickstart/"}]},
+   {day:"Tue",task:"async/await in Python — spot the differences from C# async",links:[{r:"Python asyncio Docs",u:"https://docs.python.org/3/library/asyncio.html"}]},
+   {day:"Wed",task:"Call OpenAI API directly with raw Python HTTP — no SDK yet",links:[{r:"OpenAI API Quickstart",u:"https://platform.openai.com/docs/quickstart"}]},
+   {day:"Thu",task:"JSON handling, .env files and environment variables",links:[{r:"python-dotenv on PyPI",u:"https://pypi.org/project/python-dotenv/"}]},
+   {day:"Fri",task:"FastAPI intro — build a REST endpoint (like ASP.NET Minimal API)",links:[{r:"FastAPI Official Tutorial",u:"https://fastapi.tiangolo.com/tutorial/"}]},
+   {day:"Sat",task:"Build: A Python API that wraps an LLM call and returns JSON",links:[{r:"FastAPI Advanced Docs",u:"https://fastapi.tiangolo.com/advanced/"}]},
+   {day:"Sun",task:"Review + add docstrings (equivalent of XML doc comments)",links:[{r:"Python Docstrings Guide",u:"https://realpython.com/documenting-python-code/"}]},
+  ]},
+  {week:3,title:"Semantic Kernel → Microsoft Agent Framework (MAF) 🆕",note:"⚠️ MAF UPDATE: Learn SK for existing codebase context, then use MAF for all new C# projects (released April 2026).",days:[
+   {day:"Mon",task:"Install Semantic Kernel NuGet. Understand: Kernel, Plugins, Planners",links:[{r:"Semantic Kernel Overview",u:"https://learn.microsoft.com/en-us/semantic-kernel/overview/"}]},
+   {day:"Tue",task:"Call GPT-4 from C# using Semantic Kernel — it will feel like home",links:[{r:"SK Quick Start (C#)",u:"https://learn.microsoft.com/en-us/semantic-kernel/get-started/quick-start-guide"}]},
+   {day:"Wed",task:"Create your first SK Plugin — a native C# function the AI can call",links:[{r:"SK Plugins Guide",u:"https://learn.microsoft.com/en-us/semantic-kernel/concepts/plugins/"}]},
+   {day:"Thu",task:"Prompt templating in Semantic Kernel",links:[{r:"SK Prompt Templates",u:"https://learn.microsoft.com/en-us/semantic-kernel/concepts/prompts/"}]},
+   {day:"Fri",task:"Compare SK vs LangChain architecture + why MAF supersedes SK",links:[{r:"SK vs LangChain — Feature Comparison",u:"https://labs.lamatic.ai/p/semantic-kernel-vs-langchain/"},{r:"SK vs LangChain — TechTarget Deep Dive",u:"https://www.techtarget.com/searchenterpriseai/tip/Compare-Semantic-Kernel-vs-LangChain-for-AI-development"},{r:"Why MAF replaces SK (2026)",u:"https://logic.inc/resources/semantic-kernel-vs-langchain"}]},
+   {day:"Sat",task:"Introduction to Microsoft Agent Framework (MAF) — the new C# standard",links:[{r:"Microsoft.Extensions.AI Docs",u:"https://learn.microsoft.com/en-us/dotnet/ai/"},{r:"MAF on GitHub",u:"https://github.com/microsoft/extensions-ai"}]},
+   {day:"Sun",task:"Build: Rebuild your Week 3 SK agent using MAF — feel the difference",links:[{r:"MAF Quickstart Samples",u:"https://learn.microsoft.com/en-us/dotnet/ai/get-started/quickstarts/"}]},
+  ]},
+ ]},
+ {id:2,title:"Agent Concepts",sub:"Theory + First Agents",dur:"Weeks 4–6",color:"#4F8EF7",icon:"🧠",weeks:[
+  {week:4,title:"How Agents Think",note:"⚠️ RESOURCE NOTE: DeepLearning.AI Agentic AI course does NOT cover ReAct. Use the dedicated ReAct links below for Monday. The DL.AI course is best used Saturday for Tool Use, Planning & Multi-Agent patterns.",days:[
+   {day:"Mon",task:"What is Agentic AI? Learn the ReAct pattern: Reason + Act loop",links:[{r:"ReAct — Prompting Guide (best starting point)",u:"https://www.promptingguide.ai/techniques/react"},{r:"ReAct — Original Paper (arxiv)",u:"https://arxiv.org/abs/2210.03629"},{r:"ReAct — LangChain Agent Concept",u:"https://python.langchain.com/docs/concepts/react_agent_concept/"}]},
+   {day:"Tue",task:"Agent memory: short-term (context window) vs long-term (vector DB)",links:[{r:"LangChain Memory Overview (current)",u:"https://docs.langchain.com/oss/python/concepts/memory"},{r:"How to Implement LangChain Memory (practical)",u:"https://oneuptime.com/blog/post/2026-01-27-langchain-memory/view"}]},
+   {day:"Wed",task:"Tool use: how agents call external functions and APIs autonomously",links:[{r:"OpenAI Function Calling Guide (official)",u:"https://platform.openai.com/docs/guides/function-calling"},{r:"Function Calling in AI Agents — Prompting Guide",u:"https://www.promptingguide.ai/agents/function-calling"}]},
+   {day:"Thu",task:"Planning patterns: Chain-of-Thought and Tree of Thought prompting",links:[{r:"Chain-of-Thought — Prompting Guide",u:"https://www.promptingguide.ai/techniques/cot"},{r:"Tree of Thoughts — Prompting Guide",u:"https://www.promptingguide.ai/techniques/tot"},{r:"CoT vs ToT — practical comparison",u:"https://www.comet.com/site/blog/chain-of-thought-prompting/"}]},
+   {day:"Fri",task:"Reflection pattern: agents that critique and improve their own output",links:[{r:"DeepLearning.AI: AI Agents in LangGraph (covers Reflection)",u:"https://learn.deeplearning.ai/courses/ai-agents-in-langgraph"}]},
+   {day:"Sat",task:"DeepLearning.AI Agentic AI course: Tool Use, Planning, Multi-Agent modules",links:[{r:"DeepLearning.AI Agentic AI Course (free)",u:"https://learn.deeplearning.ai/courses/agentic-ai"}]},
+   {day:"Sun",task:"Write a 1-page summary of all 4 patterns you've learned this week",links:[{r:"Notion (free note-taking)",u:"https://www.notion.com/"}]},
+  ]},
+  {week:5,title:"LangChain Fundamentals",days:[
+   {day:"Mon",task:"LangChain setup. Understand the difference between Chains vs Agents",links:[{r:"LangChain Python Quickstart",u:"https://python.langchain.com/docs/tutorials/llm_chain/"}]},
+   {day:"Tue",task:"LangChain tools: search, calculator, and custom tool creation",links:[{r:"LangChain Tools Concepts",u:"https://python.langchain.com/docs/concepts/tools/"},{r:"LangChain Tool Integrations List",u:"https://python.langchain.com/docs/integrations/tools/"}]},
+   {day:"Wed",task:"Memory in LangChain: ConversationBufferMemory and alternatives",links:[{r:"LangChain Memory Overview",u:"https://docs.langchain.com/oss/python/concepts/memory"},{r:"LangMem SDK — new long-term memory standard",u:"https://www.langchain.com/blog/langmem-sdk-launch"}]},
+   {day:"Thu",task:"RAG (Retrieval Augmented Generation) — the agent's long-term memory",links:[{r:"LangChain RAG Tutorial",u:"https://python.langchain.com/docs/tutorials/rag/"}]},
+   {day:"Fri",task:"Build a RAG pipeline: ingest docs → embed → retrieve → generate answer",links:[{r:"RAG from Scratch (YouTube)",u:"https://www.youtube.com/watch?v=sVcwVQRHIc8"},{r:"Build a RAG Agent — LangChain Docs",u:"https://python.langchain.com/docs/tutorials/agents"}]},
+   {day:"Sat",task:"Build: A Q&A agent over your own .NET docs or a codebase",links:[{r:"LangChain Q&A with Chat History",u:"https://python.langchain.com/docs/tutorials/qa_chat_history/"}]},
+   {day:"Sun",task:"Review + push to GitHub with a proper README",links:[{r:"Make a README Guide",u:"https://www.makeareadme.com/"}]},
+  ]},
+  {week:6,title:"Your First Real Agent",days:[
+   {day:"Mon",task:"OpenAI Function Calling — how tools are registered and invoked",links:[{r:"OpenAI Function Calling — Official Guide",u:"https://platform.openai.com/docs/guides/function-calling"},{r:"OpenAI Cookbook — Agent examples",u:"https://cookbook.openai.com/topic/agents"}]},
+   {day:"Tue",task:"Build an agent that searches the web and summarizes results",links:[{r:"LangChain Build an Agent Tutorial",u:"https://python.langchain.com/docs/tutorials/agents/"},{r:"Tavily Search Tool (best for LangChain web search)",u:"https://python.langchain.com/docs/integrations/tools/tavily_search/"}]},
+   {day:"Wed",task:"Add memory: agent remembers context across conversations",links:[{r:"LangChain Memory Overview",u:"https://docs.langchain.com/oss/python/concepts/memory"}]},
+   {day:"Thu",task:"Error handling in agents: retries, fallbacks and basic guardrails",links:[{r:"Tenacity — Python retry library",u:"https://tenacity.readthedocs.io/"}]},
+   {day:"Fri",task:"Evaluate your agent: does it reliably complete tasks end to end?",links:[{r:"LangSmith Evaluation Docs",u:"https://docs.smith.langchain.com/evaluation"}]},
+   {day:"Sat",task:"Build: A research agent — input a topic, get a structured report back",links:[{r:"LangChain Structured Outputs",u:"https://python.langchain.com/docs/concepts/structured_outputs/"}]},
+   {day:"Sun",task:"Record a Loom demo of your agent running live",links:[{r:"Loom (free screen recorder)",u:"https://www.loom.com/"}]},
+  ]},
+ ]},
+ {id:3,title:"Build Real Agents",sub:"Frameworks & Projects",dur:"Weeks 7–12",color:"#F7A24F",icon:"⚙️",weeks:[
+  {week:7,title:"LangGraph — Stateful Agent Flows",days:[
+   {day:"Mon",task:"What LangGraph adds: stateful graphs, cycles, checkpointing",links:[{r:"LangGraph Introduction",u:"https://langchain-ai.github.io/langgraph/"}]},
+   {day:"Tue",task:"Nodes, edges, state — think of it as a workflow engine like Windows Workflow",links:[{r:"LangGraph Quickstart",u:"https://langchain-ai.github.io/langgraph/tutorials/introduction/"}]},
+   {day:"Wed",task:"Build a simple LangGraph flow with 3 connected nodes",links:[{r:"LangGraph How-To Guides",u:"https://langchain-ai.github.io/langgraph/how-tos/"}]},
+   {day:"Thu",task:"Conditional edges: agent dynamically decides which node runs next",links:[{r:"LangGraph Conditional Routing",u:"https://langchain-ai.github.io/langgraph/concepts/low_level/"}]},
+   {day:"Fri",task:"Human-in-the-loop: pause agent, wait for approval, resume",links:[{r:"LangGraph HITL Guide",u:"https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/"}]},
+   {day:"Sat",task:"Build: An approval workflow agent — like a smart PR review bot",links:[{r:"DeepLearning.AI: AI Agents in LangGraph",u:"https://learn.deeplearning.ai/courses/ai-agents-in-langgraph"}]},
+   {day:"Sun",task:"Compare LangGraph to .NET workflow patterns — note observations",links:[{r:"LangGraph GitHub Examples",u:"https://github.com/langchain-ai/langgraph/tree/main/examples"}]},
+  ]},
+  {week:8,title:"CrewAI — Multi-Agent Teams",days:[
+   {day:"Mon",task:"CrewAI core concepts: Agents, Tasks, Crews, and Process types",links:[{r:"CrewAI Official Docs",u:"https://docs.crewai.com/"}]},
+   {day:"Tue",task:"Define specialist roles: Researcher agent + Writer agent collaborating",links:[{r:"CrewAI Quickstart",u:"https://docs.crewai.com/quickstart"}]},
+   {day:"Wed",task:"Sequential vs hierarchical crew processes — when to use each",links:[{r:"CrewAI Processes Guide",u:"https://docs.crewai.com/concepts/processes"}]},
+   {day:"Thu",task:"Build and attach custom tools to your CrewAI agents",links:[{r:"CrewAI Tools Docs",u:"https://docs.crewai.com/concepts/tools"}]},
+   {day:"Fri",task:"Debug multi-agent flows — trace what each agent does step by step",links:[{r:"LangSmith Tracing",u:"https://docs.smith.langchain.com/observability"}]},
+   {day:"Sat",task:"Build: A 3-agent crew that researches, writes, and reviews a blog post",links:[{r:"DeepLearning.AI: Multi AI Agent Systems with CrewAI",u:"https://learn.deeplearning.ai/courses/multi-ai-agent-systems-with-crewai"}]},
+   {day:"Sun",task:"Review + iterate on your crew's role descriptions and prompts",links:[{r:"CrewAI GitHub Examples",u:"https://github.com/crewAIInc/crewAI-examples"}]},
+  ]},
+  {week:9,title:"AutoGen → Microsoft Agent Framework (MAF) 🆕",note:"⚠️ MAF UPDATE: AutoGen patterns are now absorbed into MAF 1.0. Learn AutoGen concepts here, then apply them in MAF for C# enterprise projects.",days:[
+   {day:"Mon",task:"AutoGen architecture: AssistantAgent vs UserProxyAgent roles",links:[{r:"AutoGen (AG2) Docs",u:"https://docs.ag2.ai/"}]},
+   {day:"Tue",task:"Two-agent conversation: one plans, one executes",links:[{r:"AutoGen Getting Started",u:"https://docs.ag2.ai/docs/tutorial/introduction"}]},
+   {day:"Wed",task:"GroupChat: multiple agents in a shared conversation thread",links:[{r:"AutoGen GroupChat Guide",u:"https://docs.ag2.ai/docs/tutorial/conversation-patterns"}]},
+   {day:"Thu",task:"Code execution in AutoGen — agents that write and run Python autonomously",links:[{r:"AutoGen Code Executor",u:"https://docs.ag2.ai/docs/tutorial/code-executors"}]},
+   {day:"Fri",task:"How MAF 1.0 unifies AutoGen + Semantic Kernel for C# enterprise agents",links:[{r:"MAF 1.0 Overview",u:"https://learn.microsoft.com/en-us/dotnet/ai/"},{r:"AutoGen vs MAF — what changed",u:"https://logic.inc/resources/semantic-kernel-vs-langchain"}]},
+   {day:"Sat",task:"Build: A MAF multi-agent system in C# — researcher + writer agents",links:[{r:"MAF Samples on GitHub",u:"https://github.com/microsoft/extensions-ai"}]},
+   {day:"Sun",task:"Document how MAF maps to what you learned in AutoGen and SK",links:[{r:"Markdown Guide",u:"https://www.markdownguide.org/"}]},
+  ]},
+  {week:10,title:"MCP & Tool Ecosystems",days:[
+   {day:"Mon",task:"What is MCP (Model Context Protocol)? Why it's becoming the standard",links:[{r:"Anthropic MCP Docs",u:"https://docs.anthropic.com/en/docs/agents-and-tools/mcp"}]},
+   {day:"Tue",task:"Connect an agent to an external service via MCP protocol",links:[{r:"MCP Quickstart",u:"https://modelcontextprotocol.io/quickstart"}]},
+   {day:"Wed",task:"Build a custom MCP server that exposes your own data to any agent",links:[{r:"Build MCP Servers Tutorial",u:"https://modelcontextprotocol.io/tutorials/building-mcp-with-llms"}]},
+   {day:"Thu",task:"Vector databases — install ChromaDB and embed + query your first documents",links:[{r:"ChromaDB Getting Started",u:"https://docs.trychroma.com/getting-started"}]},
+   {day:"Fri",task:"Structured outputs: force agents to return typed JSON via schemas",links:[{r:"OpenAI Structured Outputs",u:"https://platform.openai.com/docs/guides/structured-outputs"}]},
+   {day:"Sat",task:"Build: An agent connected to a real external API (GitHub, weather, Jira)",links:[{r:"LangChain Tool Integrations",u:"https://python.langchain.com/docs/integrations/tools/"}]},
+   {day:"Sun",task:"Review — you now have a genuinely production-relevant integration",links:[{r:"MCP GitHub Repository",u:"https://github.com/modelcontextprotocol"}]},
+  ]},
+  {week:11,title:"Portfolio Project — Week 1",days:[
+   {day:"Mon",task:"Choose your capstone: enterprise workflow automation using .NET + MAF context",links:[{r:"LangGraph Project Templates",u:"https://github.com/langchain-ai/langgraph-example"}]},
+   {day:"Tue",task:"Design the agent system: roles, tools, memory, flow and data models",links:[{r:"Agentic Concepts (LangGraph)",u:"https://langchain-ai.github.io/langgraph/concepts/agentic_concepts/"}]},
+   {day:"Wed",task:"Build the core agent pipeline end to end",links:[{r:"LangChain Cookbook",u:"https://github.com/langchain-ai/langchain/tree/master/cookbook"}]},
+   {day:"Thu",task:"Add tools and wire up external service integrations",links:[{r:"LangChain Tools List",u:"https://python.langchain.com/docs/integrations/tools/"}]},
+   {day:"Fri",task:"Add memory and proper state management across agent turns",links:[{r:"LangGraph State Management",u:"https://langchain-ai.github.io/langgraph/concepts/low_level/"}]},
+   {day:"Sat",task:"Test edge cases and failure modes — add guardrails to prevent bad outputs",links:[{r:"Guardrails AI Docs",u:"https://www.guardrailsai.com/docs"}]},
+   {day:"Sun",task:"Write a thorough README: what it does, why you built it, how to run it",links:[{r:"Make a README",u:"https://www.makeareadme.com/"}]},
+  ]},
+  {week:12,title:"Portfolio Project — Ship It",days:[
+   {day:"Mon",task:"Add a Streamlit or Gradio UI so non-developers can use your agent",links:[{r:"Streamlit Quickstart",u:"https://docs.streamlit.io/get-started/tutorials/create-an-app"}]},
+   {day:"Tue",task:"Deploy to Azure Container Apps or Hugging Face Spaces",links:[{r:"Azure Container Apps Deploy",u:"https://learn.microsoft.com/en-us/azure/container-apps/quickstart-portal"}]},
+   {day:"Wed",task:"Write evaluation metrics — measure task completion rate and reliability",links:[{r:"LangSmith Eval Guide",u:"https://docs.smith.langchain.com/evaluation"}]},
+   {day:"Thu",task:"Record a demo video and write a LinkedIn post about your build",links:[{r:"Loom Free Screen Recorder",u:"https://www.loom.com/"}]},
+   {day:"Fri",task:"Share in the AI community — Discord, Reddit r/LocalLLaMA",links:[{r:"r/LocalLLaMA Reddit",u:"https://www.reddit.com/r/LocalLLaMA/"}]},
+   {day:"Sat",task:"Iterate on the feedback you receive from the community",links:[{r:"Hugging Face Spaces (free hosting)",u:"https://huggingface.co/spaces"}]},
+   {day:"Sun",task:"Celebrate — you have a deployed, evaluated, production agentic AI system 🎉",links:[{r:"Hugging Face Community",u:"https://huggingface.co/"}]},
+  ]},
+ ]},
+ {id:4,title:"Production",sub:"Multi-Agent & Professional",dur:"Weeks 13–16",color:"#D44FD4",icon:"🚀",weeks:[
+  {week:13,title:"Advanced Multi-Agent Patterns",days:[
+   {day:"Mon",task:"Supervisor pattern: one orchestrator agent delegates to many specialists",links:[{r:"LangGraph Multi-Agent Guide",u:"https://langchain-ai.github.io/langgraph/concepts/multi_agent/"}]},
+   {day:"Tue",task:"Parallel agent execution using asyncio.gather — run agents concurrently",links:[{r:"Python asyncio.gather Docs",u:"https://docs.python.org/3/library/asyncio-task.html#asyncio.gather"}]},
+   {day:"Wed",task:"Shared memory and state management across a team of agents",links:[{r:"LangGraph Shared State Guide",u:"https://langchain-ai.github.io/langgraph/how-tos/subgraph-transform-state/"}]},
+   {day:"Thu",task:"Agent communication protocols: structured handoffs between agents",links:[{r:"OpenAI Agents SDK Handoffs",u:"https://openai.github.io/openai-agents-python/handoffs/"}]},
+   {day:"Fri",task:"Safety and alignment: how to prevent agents going off-rails in production",links:[{r:"Anthropic Model Spec",u:"https://www.anthropic.com/research/model-spec"}]},
+   {day:"Sat",task:"Build: A supervisor agent managing 4 specialist agents on a real task",links:[{r:"LangGraph Supervisor Example",u:"https://github.com/langchain-ai/langgraph/blob/main/examples/multi_agent/agent_supervisor.ipynb"}]},
+   {day:"Sun",task:"Map your build to real enterprise use cases — where would this save hours?",links:[{r:"Enterprise AI Agent Patterns",u:"https://langchain-ai.github.io/langgraph/concepts/agentic_concepts/"}]},
+  ]},
+  {week:14,title:"Evaluation, Observability & Safety",days:[
+   {day:"Mon",task:"LangSmith tracing: observe every agent step like Application Insights for AI",links:[{r:"LangSmith Observability",u:"https://docs.smith.langchain.com/observability"}]},
+   {day:"Tue",task:"Evaluation metrics: task completion rate, tool accuracy, response latency",links:[{r:"Langfuse Evaluation Guide",u:"https://langfuse.com/docs/scores/overview"}]},
+   {day:"Wed",task:"Regression testing for agents: ensure code changes don't break behavior",links:[{r:"LangSmith Testing How-To",u:"https://docs.smith.langchain.com/evaluation/how_to_guides"}]},
+   {day:"Thu",task:"Guardrails: validate inputs and filter outputs before they reach users",links:[{r:"Guardrails AI",u:"https://www.guardrailsai.com/docs"}]},
+   {day:"Fri",task:"Cost tracking: measure token usage and API costs per agent run",links:[{r:"OpenAI Usage Dashboard",u:"https://platform.openai.com/usage"}]},
+   {day:"Sat",task:"Add full observability stack to your portfolio project",links:[{r:"Langfuse Self-Host Docs",u:"https://langfuse.com/docs/deployment/self-host"}]},
+   {day:"Sun",task:"Review — this is what separates professionals from hobbyists",links:[{r:"Production AI Checklist",u:"https://langchain-ai.github.io/langgraph/concepts/"}]},
+  ]},
+  {week:15,title:"Enterprise Integration — Your Superpower",note:"💡 YOUR EDGE: MAF + 18 years .NET/Azure = extremely rare market position. This week is where you pull ahead of Python-only developers.",days:[
+   {day:"Mon",task:"Integrate agents with SQL Server / Azure SQL — your 18 years pays off here",links:[{r:"LangChain SQL Agent Tutorial",u:"https://python.langchain.com/docs/tutorials/sql_qa/"},{r:"Microsoft.Extensions.AI with Azure",u:"https://learn.microsoft.com/en-us/dotnet/ai/"}]},
+   {day:"Tue",task:"Agents that read and write to SharePoint, Teams and Office 365",links:[{r:"Microsoft Graph API Docs",u:"https://learn.microsoft.com/en-us/graph/overview"}]},
+   {day:"Wed",task:"Wrap your existing .NET microservices as MAF agent tools",links:[{r:"MAF Plugin from OpenAPI",u:"https://learn.microsoft.com/en-us/dotnet/ai/"}]},
+   {day:"Thu",task:"Auth and security: how agents handle secrets, OAuth tokens and RBAC",links:[{r:"Azure Key Vault Overview",u:"https://learn.microsoft.com/en-us/azure/key-vault/general/overview"}]},
+   {day:"Fri",task:"Azure AI Foundry + MAF: Microsoft's complete enterprise agent stack",links:[{r:"Azure AI Foundry Docs",u:"https://learn.microsoft.com/en-us/azure/ai-foundry/"}]},
+   {day:"Sat",task:"Build: An enterprise MAF agent integrating with your real .NET ecosystem",links:[{r:"MAF + Azure OpenAI Quickstart",u:"https://learn.microsoft.com/en-us/dotnet/ai/get-started/quickstarts/"}]},
+   {day:"Sun",task:"Document your integration architecture — draw it with Mermaid diagrams",links:[{r:"Mermaid Live Editor",u:"https://mermaid.live/"}]},
+  ]},
+  {week:16,title:"Go Professional",days:[
+   {day:"Mon",task:"Read Anthropic's model spec and learn the basics of AI safety",links:[{r:"Anthropic Model Spec",u:"https://www.anthropic.com/research/model-spec"}]},
+   {day:"Tue",task:"Study real production agentic systems: papers and engineering blog posts",links:[{r:"Agentic AI Engineering Course — Towards AI",u:"https://www.decodingai.com/p/agentic-ai-engineering-course"},{r:"Papers With Code: Agents",u:"https://paperswithcode.com/methods/category/language-agents"}]},
+   {day:"Wed",task:"Polish your GitHub: clean READMEs, demo GIFs, architecture diagrams",links:[{r:"GitHub Profile Best Practices",u:"https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile"}]},
+   {day:"Thu",task:"Update LinkedIn: 'AI Agent Developer — .NET + MAF + Python' — own your niche",links:[{r:"LinkedIn",u:"https://www.linkedin.com/"}]},
+   {day:"Fri",task:"Your positioning: .NET + MAF + Python agents for enterprise = very rare combo",links:[{r:"Agentic AI Roadmap (KDnuggets)",u:"https://www.kdnuggets.com/agentic-ai-a-self-study-roadmap"}]},
+   {day:"Sat",task:"Plan your next 90 days: MAF deep-dive, consulting, or open source?",links:[{r:"roadmap.sh AI Agents",u:"https://roadmap.sh/ai-agents"}]},
+   {day:"Sun",task:"You are now a professional AI Agent developer. Keep building! 🎉",links:[{r:"The Batch by Andrew Ng",u:"https://www.deeplearning.ai/the-batch/"}]},
+  ]},
+ ]},
+];
+
+// ── STATE & STORAGE ────────────────────────────────────────────────────────────
+let ap=0,aw=0,done={};
+function tryLoad(){try{const s=localStorage.getItem('agrd16');if(s)done=JSON.parse(s);}catch(e){}}
+function trySave(){try{localStorage.setItem('agrd16',JSON.stringify(done));}catch(e){}}
+function makeSaveCode(){return btoa(unescape(encodeURIComponent(JSON.stringify(done))));}
+function applySaveCode(c){try{const o=JSON.parse(decodeURIComponent(escape(atob(c.trim()))));if(typeof o==='object'&&o!==null){done=o;trySave();return true;}}catch(e){}return false;}
+
+// ── SAVE/RESTORE UI ────────────────────────────────────────────────────────────
+function switchTab(t){
+  document.getElementById('tab-save').className='sp-tab'+(t==='save'?' on':'');
+  document.getElementById('tab-restore').className='sp-tab'+(t==='restore'?' on':'');
+  document.getElementById('saveview').style.display=t==='save'?'block':'none';
+  document.getElementById('restoreview').style.display=t==='restore'?'block':'none';
+  if(t==='save')refreshCode();
+}
+function refreshCode(){document.getElementById('codebox').value=makeSaveCode();}
+function doCopy(){
+  refreshCode();
+  const el=document.getElementById('codebox');
+  el.select();el.setSelectionRange(0,99999);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(el.value).then(()=>toast('✅ Save code copied!'),()=>toast('📋 Tap & hold the code box then Copy'));
+  }else{try{document.execCommand('copy');toast('✅ Copied!');}catch(e){toast('📋 Tap & hold the code then Copy');}}
+}
+function tryClipboard(){
+  if(navigator.clipboard&&navigator.clipboard.readText){
+    navigator.clipboard.readText().then(t=>{document.getElementById('pastebox').value=t;toast('📋 Pasted!');}).catch(()=>toast('⚠️ Tap & hold the text box then Paste'));
+  }else toast('⚠️ Tap & hold the text box then Paste');
+}
+function doRestore(){
+  const c=document.getElementById('pastebox').value.trim();
+  if(!c){toast('⚠️ Paste your save code first');return;}
+  if(applySaveCode(c)){
+    document.getElementById('pastebox').value='';
+    switchTab('save');
+    const b=document.getElementById('sbanner');b.style.display='block';
+    setTimeout(()=>b.style.display='none',4000);
+    render();toast('✅ Progress restored!');
+  }else toast('❌ Invalid code — please check and try again');
+}
+
+// ── HELPERS ────────────────────────────────────────────────────────────────────
+function k(p,w,i){return `${p}-${w}-${i}`;}
+function wpct(ph,wk){let d=0;wk.days.forEach((_,i)=>{if(done[k(ph.id,wk.week,i)])d++;});return Math.round(d/wk.days.length*100);}
+function ppct(ph){let t=0,d=0;ph.weeks.forEach(w=>{w.days.forEach((_,i)=>{t++;if(done[k(ph.id,w.week,i)])d++;});});return t?Math.round(d/t*100):0;}
+function opct(){let t=0,d=0;D.forEach(ph=>{ph.weeks.forEach(w=>{w.days.forEach((_,i)=>{t++;if(done[k(ph.id,w.week,i)])d++;});});});return t?Math.round(d/t*100):0;}
+function tog(phId,wk,i){done[k(phId,wk,i)]=!done[k(phId,wk,i)];trySave();refreshCode();render();}
+let tT;function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('show'),2800);}
+
+// ── RENDER ─────────────────────────────────────────────────────────────────────
+function render(){
+  const ph=D[ap],wk=ph.weeks[aw],c=ph.color;
+  document.documentElement.style.setProperty('--pc',c);
+  document.getElementById('hglow').style.background=`radial-gradient(ellipse at 15% 60%,${c}20 0%,transparent 65%)`;
+  const ht=document.getElementById('htit');
+  ht.style.background=`linear-gradient(90deg,#E0E0F0,${c})`;
+  ht.style.webkitBackgroundClip='text';ht.style.webkitTextFillColor='transparent';
+  document.getElementById('opfill').style.width=opct()+'%';
+  document.getElementById('oppct').style.color=c;
+  document.getElementById('oppct').textContent=opct()+'%';
+
+  // Phase tabs
+  const pt=document.getElementById('ptabs');pt.innerHTML='';
+  D.forEach((p,i)=>{
+    const pp=ppct(p),el=document.createElement('div');
+    el.className='ptab'+(i===ap?' on':'');
+    el.style.setProperty('--tc',p.color);
+    el.innerHTML=`<div class="pico">${p.icon}</div><div class="pnm">${p.title}</div><div class="pdur">${p.dur}</div><div class="pmb"><div class="pmf" style="width:${pp}%;background:${p.color}"></div></div><div class="pmp" style="color:${p.color}">${pp}%</div>`;
+    el.onclick=()=>{ap=i;aw=0;render();};pt.appendChild(el);
+  });
+
+  // Phase header
+  document.getElementById('phico').textContent=ph.icon;
+  document.getElementById('phtit').textContent=ph.title;
+  document.getElementById('phtit').style.color=c;
+  document.getElementById('phsub').textContent=ph.sub+' · '+ph.dur;
+  document.getElementById('phdr').style.borderLeftColor=c;
+
+  // Week tabs
+  const wt=document.getElementById('wtabs');wt.innerHTML='';
+  ph.weeks.forEach((w,i)=>{
+    const wp=wpct(ph,w),el=document.createElement('div');
+    el.className='wtab'+(i===aw?' on':'');
+    el.innerHTML=`Week ${w.week}${wp>0?`<span class="wpc">${wp}%</span>`:''}`;
+    el.onclick=()=>{aw=i;render();};wt.appendChild(el);
+  });
+
+  // Week note banner
+  const nb=document.getElementById('nbanner');
+  if(wk.note){nb.style.display='block';nb.textContent=wk.note;}
+  else nb.style.display='none';
+
+  // Week card header
+  document.getElementById('wlbl').textContent=`Week ${wk.week} of 16`;
+  document.getElementById('wtit').textContent=wk.title;
+  const wpf=document.getElementById('wpf');wpf.style.width=wpct(ph,wk)+'%';wpf.style.background=c;
+  document.getElementById('wchdr').style.background=`linear-gradient(90deg,color-mix(in srgb,${c} 10%,transparent),transparent)`;
+
+  // Days
+  const dl=document.getElementById('dlist');dl.innerHTML='';
+  wk.days.forEach((d,i)=>{
+    const isDone=!!done[k(ph.id,wk.week,i)];
+    const el=document.createElement('div');
+    el.className='ditem'+(isDone?' done':'');
+    const chk=document.createElement('div');
+    chk.className='dchk';
+    chk.style.borderColor=isDone?c:'var(--dim)';
+    if(isDone){chk.style.background=c;chk.textContent='✓';}
+    const cont=document.createElement('div');
+    cont.className='dcont';
+    const lbl=document.createElement('div');lbl.className='dlbl';lbl.textContent=d.day;
+    if(isDone)lbl.style.color=c;
+    const task=document.createElement('div');task.className='dtask';task.textContent=d.task;
+    const linkWrap=document.createElement('div');linkWrap.className='dlinks';
+    d.links.forEach(l=>{
+      const a=document.createElement('a');
+      a.className='dres';a.href=l.u;a.target='_blank';a.rel='noopener';
+      a.textContent='🔗 '+l.r;
+      a.style.color=c;
+      a.style.borderColor=`color-mix(in srgb,${c} 35%,transparent)`;
+      a.style.background=`color-mix(in srgb,${c} 8%,transparent)`;
+      a.onclick=e=>e.stopPropagation();
+      linkWrap.appendChild(a);
+    });
+    cont.appendChild(lbl);cont.appendChild(task);cont.appendChild(linkWrap);
+    el.appendChild(chk);el.appendChild(cont);
+    el.onclick=()=>tog(ph.id,wk.week,i);
+    dl.appendChild(el);
+  });
+
+  // Nav
+  document.getElementById('pbtn').disabled=ap===0&&aw===0;
+  const fb=document.getElementById('fwbtn');
+  const isLast=ap===D.length-1&&aw===ph.weeks.length-1;
+  fb.disabled=isLast;fb.style.borderColor=c;fb.style.color=c;
+  fb.style.background=`color-mix(in srgb,${c} 15%,var(--surf))`;
+}
+
+function nav(dir){
+  const ph=D[ap];
+  if(dir===1){if(aw<ph.weeks.length-1)aw++;else if(ap<D.length-1){ap++;aw=0;}}
+  else{if(aw>0)aw--;else if(ap>0){ap--;aw=D[ap].weeks.length-1;}}
+  render();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────────
+tryLoad();refreshCode();
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone)
+  document.getElementById('ibanner').classList.add('show');
+render();
+</script>
+</body>
+</html>
