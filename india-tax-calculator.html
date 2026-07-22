@@ -565,6 +565,10 @@
           <label for="medicSlider">Medical Ins. (80D) <span id="valMedic">₹0</span></label>
           <input type="range" id="medicSlider" min="0" max="50000" step="5000" value="0">
         </div>
+        <div class="slider-group">
+          <label for="lifestyleSlider">Special Allowance (Sec 10(14)(i)) <span id="valLifestyle">₹0</span></label>
+          <input type="range" id="lifestyleSlider" min="0" max="1000000" step="10000" value="0">
+        </div>
       </div>
     </div>
 
@@ -783,6 +787,7 @@ function update() {
                     parseInt(document.getElementById('hraSlider').value) +
                     parseInt(document.getElementById('npsSlider').value) +
                     parseInt(document.getElementById('medicSlider').value);
+  const lifestyleAllowance = parseInt(document.getElementById('lifestyleSlider').value);
 
   document.getElementById('ctcDisplay').textContent =
     ctc > 0 ? `₹ ${fmtWords(ctc)} per annum` : '';
@@ -798,9 +803,12 @@ function update() {
   resultsEl.classList.remove('hidden');
   emptyEl.style.display = 'none';
 
-  // New regime: no deductions allowed
-  const nr = calcFullTax(ctc, 0, 'new');
-  const or = calcFullTax(ctc, deductOld, 'old');
+  // Sec 10(14)(i) duty allowances are excluded from taxable salary in both regimes
+  const taxableGross = Math.max(0, ctc - lifestyleAllowance);
+
+  // New regime: no deductions allowed (other than the 10(14)(i) exclusion above)
+  const nr = calcFullTax(taxableGross, 0, 'new');
+  const or = calcFullTax(taxableGross, deductOld, 'old');
   lastNew = nr; lastOld = or;
 
   // Fill regime cards
@@ -856,9 +864,9 @@ function switchTab(tab, btn) {
 // ──────────────────────────────────────────
 document.getElementById('ctcInput').addEventListener('input', update);
 
-['hra80c','hraSlider','npsSlider','medicSlider'].forEach(id => {
+['hra80c','hraSlider','npsSlider','medicSlider','lifestyleSlider'].forEach(id => {
   const el = document.getElementById(id);
-  const labels = { hra80c:'val80c', hraSlider:'valHra', npsSlider:'valNps', medicSlider:'valMedic' };
+  const labels = { hra80c:'val80c', hraSlider:'valHra', npsSlider:'valNps', medicSlider:'valMedic', lifestyleSlider:'valLifestyle' };
   el.addEventListener('input', () => {
     document.getElementById(labels[id]).textContent = fmt(parseInt(el.value));
     update();
