@@ -56,14 +56,17 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 32px;
-    height: 52px;
+    padding: 10px 32px;
+    min-height: 52px;
+    flex-wrap: wrap;
+    row-gap: 6px;
   }
   .nav-logo {
     font-size: 17px;
     font-weight: 600;
     letter-spacing: -0.4px;
     color: var(--text-primary);
+    white-space: nowrap;
   }
   .nav-badge {
     font-size: 12px;
@@ -81,8 +84,27 @@
     color: var(--text-secondary);
     text-decoration: none;
     transition: color 0.2s;
+    white-space: nowrap;
   }
   .nav-links a:hover { color: var(--text-primary); }
+
+  @media(max-width: 480px) {
+    nav {
+      padding: 10px 16px;
+      justify-content: center;
+      text-align: center;
+    }
+    .nav-logo {
+      width: 100%;
+      justify-content: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .nav-links {
+      gap: 16px;
+    }
+  }
 
   /* HERO */
   .hero {
