@@ -104,6 +104,13 @@
     .nav-links {
       gap: 16px;
     }
+    .summary-cell {
+      padding: 14px 8px;
+    }
+    .summary-cell-label {
+      font-size: 10px;
+      letter-spacing: 0.04em;
+    }
   }
 
   /* HERO */
@@ -459,6 +466,7 @@
     background: var(--surface-2);
     padding: 18px 20px;
     text-align: center;
+    min-width: 0;
   }
   .summary-cell-label {
     font-size: 11px;
@@ -467,6 +475,9 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-bottom: 6px;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
   }
   .summary-cell-value {
     font-size: 18px;
